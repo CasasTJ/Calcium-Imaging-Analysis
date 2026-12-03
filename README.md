@@ -51,10 +51,10 @@ The pipeline combines several tools. Please add the versions you used so others 
 |------|----------|---------|
 | FIJI / ImageJ | Cropping, z-projection, bit-depth conversion, trimming | Java 21.0.7 |
 | MATLAB | ezcalcium, AQuA2, Calsee and the scripts in this repo | R2025b |
-| ezcalcium | Motion correction | 3.0.2 |
-| SUPPORT | Denoising | 3.0.2 |
-| AQuA2 | Event detection and overlay movie | no releases published |
-| Calsee | ROI drawing, traces and event detection | no releases publsihed |
+| ezcalcium | Motion correction | https://github.com/porteralab/EZcalcium/tree/master (v3.0.2) |
+| SUPPORT | Denoising | https://github.com/NICALab/SUPPORT |
+| AQuA2 | Event detection and overlay movie |https://github.com/yu-lab-vt/AQuA2 |
+| Calsee | ROI drawing, traces and event detection | https://github.com/justinlines/Calsee |
 | Rstudio | Negative binomial GLM | 2026.01.1+403 |
 
 
@@ -108,7 +108,7 @@ https://github.com/user-attachments/assets/6e300112-070c-4c1e-ac5d-f8aa7eef6dbe
 1. From the Calsee output file (`5_b_calsee_output_example_1`), copy the individual ROI ΔF/F0 data from "Sheet 1" and paste it into a new .xlsx file, formatted so that each column corresponds to one ROI and each row to the fluorescence value at a given frame (`6_to_detrend_example_1`).
 2. In MATLAB, run the `Trace_Detrend_v05.m` script. A GUI will prompt you to select the input file and set the filter parameters. Our parameters were: window = 11, Savitzky-Golay order = 3, cutoff frequency = 0.005 Hz, baseline percentile = 20.
 
- <img width="1342" height="1172" alt="CaTrace Detrend" src="https://github.com/user-attachments/assets/12f73c47-24dc-459e-bffa-371f41553e2d" />
+<img width="782" height="652" alt="CaTrace Detrend" src="https://github.com/user-attachments/assets/4533da10-3123-405a-8f5a-920b5f1720a4" />
    
 4. The script generates one figure per ROI displaying the original trace, the filtered trace, and the baseline-normalized corrected trace. The baseline-normalized corrected trace (Fcorr, yellow trace) will be saved as an .xlsx (`7_detrended_example_1`). 
 
@@ -125,12 +125,12 @@ MATLAB script for fluorescence trace correction. Removes trends using Savitzky-G
 - The script won't work properly if there is more than one sheet per .xlsx input file.
 - You can save the images in MATLAB, but the script won't automatically save them for you.
 
-5. Run the `CaEvent_Detector_.m` script. A GUI will prompt you to select the input file and set the detection parameters. Our parameters were: baseline percentile = 20, threshold multiplier = 3, minimum amplitude = 0.05. a.	The “CaEvent_Detector_.m” output file calculates the AUC per ROI (i.e.: the sum of the AUC of each detected event within each ROI) as well as the AUC of all individual events detected. Additional event properties like duration of the event, time to rise (i.e.: time to peak), decay time (i.e.: time it takes from peak to resting levels), and amplitude are also calculated by the script. The output is a .xlsx file (`8_events_detected_example_1`)
+5. Run the `CaEvent_Detector_.m` script. A GUI will prompt you to select the input file and set the detection parameters. Our parameters were: baseline percentile = 20, threshold multiplier = 3, minimum amplitude = 0.05. The “CaEvent_Detector_.m” output file calculates the AUC per ROI (i.e.: the sum of the AUC of each detected event within each ROI) as well as the AUC of all individual events detected. Additional event properties like duration of the event, time to rise (i.e.: time to peak), decay time (i.e.: time it takes from peak back to resting levels), and amplitude are also calculated by the script. The output is a .xlsx file (`8_events_detected_example_1`).
 
- <img width="1325" height="1187" alt="Interfaz de CaEvent Detector" src="https://github.com/user-attachments/assets/587211a9-7c0c-4a24-8d77-8ac4a6c75660" />
+ <img width="822" height="732" alt="Interfaz de CaEvent Detector" src="https://github.com/user-attachments/assets/c0c34a94-ea01-4df8-b2d3-85c27cbdab55" />
 
 #### CaEvent_Detector_.m
-MATLAB script for detecting and characterizing calcium events from normalized fluorescence traces. Extracts AUC, amplitude, duration, rise/decay times, classifies astrocytic vs. non-astrocytic events, and generates a binary raster table. Exports to XLSX.
+MATLAB script for detecting and characterizing calcium events from normalized fluorescence traces. Extracts AUC, amplitude, duration, rise/decay times, classifies astrocytic vs. non-astrocytic events, and generates a binary raster table. Exports to .xlsx (`8_events_detected_example_1`).
 
 - **Threshold multiplier:** defines how many standard deviations above the local baseline a signal must rise to be classified as an event.
 - **Output:** an .xlsx table containing the number of detected events per ROI and event metrics including duration, amplitude, and area under the curve (AUC).
@@ -139,10 +139,10 @@ MATLAB script for detecting and characterizing calcium events from normalized fl
 - **AUC:** the summation of the amplitude of the event at each frame throughout its duration.
 
 ### Astrocyte event classification
-1. The `CaEvent_Detector_.m` output calculates the AUC per ROI and the AUC of all individual events detected. Event frequency (events/min) is calculated by dividing the number of detected calcium events by the duration in minutes of the whole recording. Other properties such as duration, amplitude, time to rise and time to decay are also calculated by the script (`events_detected_example_1`).
+1. The `CaEvent_Detector_.m` output calculates the AUC per ROI and the AUC of all individual events detected. Event frequency (events/min) is calculated by dividing the number of detected calcium events by the duration in minutes of the whole recording. Other properties such as duration, amplitude, time to rise and time to decay are also calculated by the script (`8_events_detected_example_1`).
 
 ## Detection of synchronous events
-1. In the "Raster" sheet from the `CaEvent_Detector_.m` output (`8_events_detected_example_1`), replace the 1 with a 0 for events that are not from astrocytic ROIs, or that do not meet the criteria chosen (`9_astrocytic_raster_data_example_1`).
+1. In the "Raster" sheet from the `CaEvent_Detector_.m` output (`8_events_detected_example_1`), replace the 1 with a 0 for events that are not from astrocytic ROIs, or that do not meet the criteria chosen (`9_astrocytic_raster_data_example_1`). Note: in the case of events were the rise time and decay time were equal, but the event had a longer duration than 10 s, the event was classified as an astrocytic event.
 2. In MATLAB, run the `detect_multievents_v2.m` script. This script adds a "Multievent level" column to the input file (`9_astrocytic_raster_data_example_1`), where 0 indicates no synchronous event and 2 indicates two co-active ROIs within the window; i.e., the number is proportional to the number of co-active ROIs. The script also generates a figure displaying the individual event raster for all ROIs alongside the detected synchronous events.
 
 <img width="1898" height="1136" alt="Multievent Detection figure" src="https://github.com/user-attachments/assets/1996e1f4-3d4f-4e01-9e78-58e98c3a9432" />
