@@ -275,25 +275,48 @@ F_data        = [];
             end
             F_corr = F_hp - baseline;
 
-            % --- Step 4: Plot results ---
-            statusLabel.Text = 'Status: Generating figures...';
-            drawnow;
-            for roi = 1:numROIs
-                figure;
-                yyaxis left
-                plot(F_data(:, roi),  'LineWidth', 1.0, 'Color', [0.4 0.4 0.4])
-                hold on
-                plot(F_hp(:, roi),    'LineWidth', 1.5, 'Color', [0 0.45 0.74])
-                ylabel('Original / Filtered (a.u.)')
-                yyaxis right
-                plot(F_corr(:, roi),  'LineWidth', 1.5, 'Color', [0.93 0.69 0.13])
-                ylabel('F_{corr} (a.u.)')
-                title(sprintf('ROI %d — Original | High-pass | Corrected', roi))
-                xlabel('Frame')
-                legend({'Original', 'Filtered', 'F_{corr}'}, 'Location', 'best')
-                grid on
-            end
-            sgtitle('Calcium activity: Original vs Filtered vs Corrected');
+       % --- Step 4: Plot results ---
+statusLabel.Text = 'Status: Generating figures...';
+drawnow;
+
+% Create ONE figure
+figR = figure('Color','w');
+figR.Position = [200 200 1200 800];
+
+% Decide grid size automatically
+nRows = ceil(sqrt(numROIs));
+nCols = ceil(numROIs / nRows);
+
+tiledlayout(nRows, nCols, 'Padding','compact','TileSpacing','compact');
+
+% Nature palette
+col_raw      = [0.20 0.20 0.20];
+col_filtered = [0.00 0.35 0.70];
+col_corr     = [0.80 0.55 0.10];
+
+for roi = 1:numROIs
+    nexttile
+    
+    yyaxis left
+    plot(F_data(:, roi), 'LineWidth', 1.2, 'Color', col_raw); hold on
+    plot(F_hp(:, roi),   'LineWidth', 1.8, 'Color', col_filtered);
+    ylabel('Raw / Filtered', 'FontSize', 10, 'FontWeight','bold');
+
+    yyaxis right
+    plot(F_corr(:, roi), 'LineWidth', 2.0, 'Color', col_corr);
+    ylabel('ΔF/F', 'FontSize', 10, 'FontWeight','bold');
+
+    title(sprintf('ROI %d', roi), 'FontSize', 12, 'FontWeight','bold');
+
+    ax = gca;
+    ax.FontSize = 9;
+    ax.FontWeight = 'bold';
+    ax.LineWidth = 1.0;
+    ax.TickDir = 'out';
+    ax.Box = 'off';
+end
+
+sgtitle('Calcium Activity', 'FontSize', 18, 'FontWeight','bold');
 
             % --- Step 5: Ask user where to save output ---
             [outFile, outPath] = uiputfile('*.xlsx', 'Save corrected data as...');
@@ -304,7 +327,10 @@ F_data        = [];
             end
             output_file = fullfile(outPath, outFile);
             roi_names   = "ROI_" + string(1:numROIs);
+            frameNumber = (0:numFrames-1)';
             Tcorr       = array2table(F_corr, 'VariableNames', roi_names);
+            Tcorr       = addvars(Tcorr, frameNumber, 'Before', 1, ...
+                'NewVariableNames', 'Frame');
             writetable(Tcorr, output_file, 'Sheet', 1);
 
             statusLabel.Text      = ['Status: Done! File saved to ' output_file];
