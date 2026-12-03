@@ -16,7 +16,7 @@ MATLAB & R toolkit for calcium imaging analysis. Includes fluorescence trace det
 - [Contact](#contact)
 
 ## How to cite
-Please acknowledge these scripts if you use them in your publication. Cite the DOI from Zenodo: https://doi.org/10.5281/zenodo.19188776
+Please acknowledge these scripts if you use them in your publication. Cite the DOI from Zenodo: (https://doi.org/10.5281/zenodo.19188775)
 
 ## Example data
 All example files (raw, cropped, motion-corrected, denoised, ROIs, and output tables) are hosted on Zenodo and are **not** included in this GitHub repository because of their size:
