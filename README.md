@@ -21,7 +21,7 @@ Please acknowledge these scripts if you use them in your publication. Cite the D
 ## Example data
 All example files (raw, cropped, motion-corrected, denoised, ROIs, and output tables) are hosted on Zenodo and are **not** included in this GitHub repository because of their size:
 
-👉 https://doi.org/10.5281/zenodo.19188776
+👉 https://doi.org/10.5281/zenodo.24594716
 
 Download the files and place them in a local folder (e.g., `example_data/`) before following the pipeline below. The file names used in this README (e.g., `raw_data_example_1`, `denoised_example_1`) match the file names in the Zenodo record.
 
