@@ -34,6 +34,7 @@ https://github.com/user-attachments/assets/6e300112-070c-4c1e-ac5d-f8aa7eef6dbe
 
 4. Launch FIJI and import the AQuA2 overlay movie. 
 5. Perform a z-projection (maximum intensity), convert to 16-bit and save as a TIFF (AQuA2 z-stack).
+
    <img width="470" height="470" alt="AQuA2 z-stack" src="https://github.com/user-attachments/assets/5e7b4130-2ec2-4fb3-bf9b-ec7dc19437db" />
 
 6. In MATLAB, type "calsee" in the command window to launch Calsee. 
