@@ -173,8 +173,5 @@ R tool for count data modeling. Compares Poisson vs. negative binomial GLMs usin
 - **DHARMa diagnostics:** checks whether the model is a good fit for the data by running simulations. It simulates thousands of datasets from the fitted model and compares them to your real data; if the model fits well, the simulated data should look like the observed data. p > 0.05 = no dispersion problem. p < 0.05 = dispersion problem; the model should not be used.
 - **Post-hoc pairwise comparisons** (plot and table).
 
-## License
-_Add your license here (e.g., MIT or GPL-3.0) and include a `LICENSE` file in the repository._
-
 ## Contact
 ***These scripts have been tested with our data only. Feel free to e-mail me (tomas.casas@achucarro.org) if you have any suggestions or encounter any bugs.***
