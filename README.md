@@ -96,7 +96,7 @@ https://github.com/user-attachments/assets/6e300112-070c-4c1e-ac5d-f8aa7eef6dbe
 7. Load your denoised recording (`3_denoised_example_1`) as the "Functional Tiff" and the z-projection (`4_b_AQuA2 z-stack`) as your "Structural Tiff".
 8. Manually draw ROIs over astrocyte somata and main processes and save the ROI file (`5_a_ROIs_example_1`).
 
-<img width="1048" height="721" alt="calsee screenshot GUI" src="https://github.com/user-attachments/assets/ad81eca2-15a0-4c86-b140-12c9f701f2fe" />
+<img width="1048" height="715" alt="ROIs_example_1" src="https://github.com/user-attachments/assets/edcb3924-ccd7-4a62-b291-f169e62a0854" />
 
 ### Event detection
 1. In Calsee, load your denoised recording (`3_denoised_example_1`) as the "Functional Tiff" and import the ROIs (`5_a_ROIs_example_1`). Adjust the StDev Threshold and Window Length parameters; we used 2 and 10, respectively.
@@ -108,11 +108,11 @@ https://github.com/user-attachments/assets/6e300112-070c-4c1e-ac5d-f8aa7eef6dbe
 1. From the Calsee output file (`5_b_calsee_output_example_1`), copy the individual ROI ΔF/F0 data from "Sheet 1" and paste it into a new .xlsx file, formatted so that each column corresponds to one ROI and each row to the fluorescence value at a given frame (`6_to_detrend_example_1`).
 2. In MATLAB, run the `Trace_Detrend_v05.m` script. A GUI will prompt you to select the input file and set the filter parameters. Our parameters were: window = 11, Savitzky-Golay order = 3, cutoff frequency = 0.005 Hz, baseline percentile = 20.
 
-<img width="782" height="652" alt="CaTrace Detrend" src="https://github.com/user-attachments/assets/4533da10-3123-405a-8f5a-920b5f1720a4" />
+<img width="782" height="652" alt="Detrend GUI" src="https://github.com/user-attachments/assets/e8b8169d-07de-410d-bc96-0eac2d6eba0e" />
    
 4. The script generates one figure per ROI displaying the original trace, the filtered trace, and the baseline-normalized corrected trace. The baseline-normalized corrected trace (Fcorr, yellow trace) will be saved as an .xlsx (`7_detrended_example_1`). 
 
-   <img width="1808" height="1207" alt="Detrended ROIs" src="https://github.com/user-attachments/assets/2d41de1b-403c-45ab-a5fd-0645699f75e7" />
+<img width="1808" height="1207" alt="Detrended traces" src="https://github.com/user-attachments/assets/5782765a-e18e-4399-a3b5-a84e074258fc" />
 
 #### Trace_Detrend_v05.m
 MATLAB script for fluorescence trace correction. Removes trends using Savitzky-Golay smoothing, high-pass Butterworth filtering and local baseline estimation. Outputs per-ROI figures (raw vs. corrected trace) and an .xlsx file with normalized data.
@@ -127,7 +127,7 @@ MATLAB script for fluorescence trace correction. Removes trends using Savitzky-G
 
 5. Run the `CaEvent_Detector_.m` script. A GUI will prompt you to select the input file and set the detection parameters. Our parameters were: baseline percentile = 20, threshold multiplier = 3, minimum amplitude = 0.05. The “CaEvent_Detector_.m” output file calculates the AUC per ROI (i.e.: the sum of the AUC of each detected event within each ROI) as well as the AUC of all individual events detected. Additional event properties like duration of the event, time to rise (i.e.: time to peak), decay time (i.e.: time it takes from peak back to resting levels), and amplitude are also calculated by the script. The output is a .xlsx file (`8_events_detected_example_1`).
 
- <img width="822" height="732" alt="Interfaz de CaEvent Detector" src="https://github.com/user-attachments/assets/c0c34a94-ea01-4df8-b2d3-85c27cbdab55" />
+<img width="822" height="732" alt="Detected events GUI" src="https://github.com/user-attachments/assets/63b623b4-f254-4975-9d9a-b381d9a10094" />
 
 #### CaEvent_Detector_.m
 MATLAB script for detecting and characterizing calcium events from normalized fluorescence traces. Extracts AUC, amplitude, duration, rise/decay times, classifies astrocytic vs. non-astrocytic events, and generates a binary raster table. Exports to .xlsx (`8_events_detected_example_1`).
@@ -145,7 +145,7 @@ MATLAB script for detecting and characterizing calcium events from normalized fl
 1. In the "Raster" sheet from the `CaEvent_Detector_.m` output (`8_events_detected_example_1`), replace the 1 with a 0 for events that are not from astrocytic ROIs, or that do not meet the criteria chosen (`9_astrocytic_raster_data_example_1`). Note: in the case of events were the rise time and decay time were equal, but the event had a longer duration than 10 s, the event was classified as an astrocytic event.
 2. In MATLAB, run the `detect_multievents_v2.m` script. This script adds a "Multievent level" column to the input file (`9_astrocytic_raster_data_example_1`), where 0 indicates no synchronous event and 2 indicates two co-active ROIs within the window; i.e., the number is proportional to the number of co-active ROIs. The script also generates a figure displaying the individual event raster for all ROIs alongside the detected synchronous events.
 
-<img width="1898" height="1136" alt="Multievent Detection figure" src="https://github.com/user-attachments/assets/1996e1f4-3d4f-4e01-9e78-58e98c3a9432" />
+<img width="1138" height="1136" alt="Multievent Detection" src="https://github.com/user-attachments/assets/e9369d83-8b66-4900-8e8e-cbf85ca98e5d" />
 
 ## Negative_binomial.R
 R tool for count data modeling. Compares Poisson vs. negative binomial GLMs using AIC, validates fit via DHARMa residual diagnostics (simulated vs. observed), and exports pairwise factor comparisons to XLSX. Outputs model summary, AIC table and diagnostic plots.
