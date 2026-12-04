@@ -98,6 +98,8 @@ https://github.com/user-attachments/assets/6e300112-070c-4c1e-ac5d-f8aa7eef6dbe
 
 <img width="1048" height="715" alt="ROIs_example_1" src="https://github.com/user-attachments/assets/edcb3924-ccd7-4a62-b291-f169e62a0854" />
 
+**Note: ROIs 7, 8 and 9 do not have an associated soma, being this the main reason why I removed them for further analysis. Our dataset comes from Fluo-4-AM loaded cells, and due to its lack of specificity, our astrocytic event classification can only rely on ROIs with an associated soma. If this analysis pipeline is used in a model where the calcium indicator is under a cell specific promoter, the elimination step of non-asscoiated somas ROIs should be removed and all regions showing activity should be accounted as ROIs.**
+
 ### Event detection
 1. In Calsee, load your denoised recording (`3_denoised_example_1`) as the "Functional Tiff" and import the ROIs (`5_a_ROIs_example_1`). Adjust the StDev Threshold and Window Length parameters; we used 2 and 10, respectively.
 2. Click "Traces & Event Detection" and save the output. Results are exported as an .xlsx file (`5_b_calsee_output_example_1`).
@@ -145,7 +147,7 @@ MATLAB script for detecting and characterizing calcium events from normalized fl
 1. In the "Raster" sheet from the `CaEvent_Detector_.m` output (`8_events_detected_example_1`), replace the 1 with a 0 for events that are not from astrocytic ROIs, or that do not meet the criteria chosen (`9_astrocytic_raster_data_example_1`). Note: in the case of events were the rise time and decay time were equal, but the event had a longer duration than 10 s, the event was classified as an astrocytic event.
 2. In MATLAB, run the `detect_multievents_v2.m` script. This script adds a "Multievent level" column to the input file (`9_astrocytic_raster_data_example_1`), where 0 indicates no synchronous event and 2 indicates two co-active ROIs within the window; i.e., the number is proportional to the number of co-active ROIs. The script also generates a figure displaying the individual event raster for all ROIs alongside the detected synchronous events.
 
-<img width="1138" height="1136" alt="Multievent Detection" src="https://github.com/user-attachments/assets/e9369d83-8b66-4900-8e8e-cbf85ca98e5d" />
+<img width="1651" height="1136" alt="Multievent Detection" src="https://github.com/user-attachments/assets/c99add4c-bdd6-4df5-a9dd-ce220efacd62" />
 
 ## Negative_binomial.R
 R tool for count data modeling. Compares Poisson vs. negative binomial GLMs using AIC, validates fit via DHARMa residual diagnostics (simulated vs. observed), and exports pairwise factor comparisons to XLSX. Outputs model summary, AIC table and diagnostic plots.
